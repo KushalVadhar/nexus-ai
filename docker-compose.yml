@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      NEXUS_DAILY_TOKEN_BUDGET: ${NEXUS_DAILY_TOKEN_BUDGET:-100000}
+      NEXUS_RPM_LIMIT: ${NEXUS_RPM_LIMIT:-30}
+      NEXUS_RPD_LIMIT: ${NEXUS_RPD_LIMIT:-500}
+    volumes:
+      - nexus_data:/app/.local
+    restart: unless-stopped
+
+volumes:
+  nexus_data:
